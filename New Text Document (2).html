@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transportation Deals</title>
+  <style>
+    /* خلفية طبيعية بخلفية خضراء وبلور ناعم */
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+      backdrop-filter: blur(8px);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #2d3748;
+    }
+
+    /* الكارد الرئيسية */
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      width: 85%;
+      max-width: 950px;
+      padding: 40px 50px;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* العنوان */
+    h1 {
+      margin-bottom: 25px;
+      font-weight: 600;
+      font-size: 1.8rem;
+      color: #276749;
+      letter-spacing: 0.5px;
+    }
+
+    /* تنسيق النموذج في شبكة */
+    form {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px 25px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      outline: none;
+      background-color: #f7fafc;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #38a169;
+      box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.2);
+      background-color: #fff;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+      grid-column: span 2;
+    }
+
+    /* زر الإرسال */
+    .submit-btn {
+      grid-column: span 2;
+      background: linear-gradient(90deg, #38a169, #2f855a);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    .submit-btn:hover {
+      background: linear-gradient(90deg, #2f855a, #276749);
+      transform: translateY(-1px);
+    }
+
+    /* الرسائل */
+    #message {
+      margin-top: 18px;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    #message.success {
+      color: #2f855a;
+    }
+
+    #message.error {
+      color: #c53030;
+    }
+
+    /* تحسين العرض على الموبايل */
+    @media (max-width: 600px) {
+      .card {
+        padding: 25px;
+        width: 95%;
+      }
+      textarea {
+        grid-column: span 1;
+      }
+      .submit-btn {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Transportation Deal Form</h1>
+    <form id="dealForm">
+      <input type="text" name="deal_code" placeholder="Deal Code" required />
+      <input type="date" name="date" required />
+      <input type="text" name="supplier_name" placeholder="Supplier Name" required />
+      <input type="text" name="category" placeholder="Category" />
+      <input type="text" name="vehicle" placeholder="Vehicle Type" />
+      <input type="number" name="price" placeholder="Price" />
+      <input type="number" name="commission" placeholder="Commission" />
+      <input type="text" name="payment_term" placeholder="Payment Term" />
+      <input type="text" name="deal_owner" placeholder="Deal Owner" />
+      <input type="text" name="approved_by" placeholder="Approved By" />
+      <textarea name="creator_note" placeholder="Creator Note"></textarea>
+      <textarea name="approver_note" placeholder="Approver Note"></textarea>
+      <button class="submit-btn" type="submit">Submit Deal</button>
+    </form>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    const scriptURL = "https://script.google.com/macros/s/AKfycbw9AQMeMdOFPDyWBeroupoQI5NaTokoJZfwHUyGN0B3QNk1J84ozH7NZ8DX-an37HjoqQ/exec";
+
+    document.getElementById("dealForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form));
+
+      try {
+        await fetch(scriptURL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+
+        const msg = document.getElementById("message");
+        msg.textContent = "✅ Deal submitted successfully!";
+        msg.className = "success";
+        form.reset();
+      } catch (err) {
+        const msg = document.getElementById("message");
+        msg.textContent = "❌ Error submitting data.";
+        msg.className = "error";
+      }
+    });
+  </script>
+</body>
+</html>
